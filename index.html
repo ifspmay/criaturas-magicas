@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Refúgio Mágico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>✨ Refúgio Mágico ✨</h1>
+    <p>Resgate e alocação de criaturas</p>
+    <nav>
+      <a href="#equipe">Equipe de resgate</a>
+      <a href="#guardiao">Guardião</a>
+      <a href="#sistema">Sistema</a>
+      <a href="#cuidador">Cuidador</a>
+      <a href="#conclusao">Conclusão</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="equipe" class="card">
+      <h2>🧚 Equipe de resgate</h2>
+      <p>Encontrou uma criatura em risco? Preencha os dados e peça o resgate.</p>
+
+      <form action="#guardiao">
+        <label>Nome da criatura
+          <input type="text" placeholder="Ex: Fênix bebê">
+        </label>
+
+        <label>Espécie
+          <input type="text" placeholder="Ex: Fênix">
+        </label>
+
+        <label>Periculosidade
+          <select>
+            <option>Baixa</option>
+            <option>Média</option>
+            <option>Alta</option>
+          </select>
+        </label>
+
+        <label>Dieta
+          <input type="text" placeholder="Ex: Frutas encantadas">
+        </label>
+
+        <label>Local de origem
+          <input type="text" placeholder="Ex: Floresta Sombria">
+        </label>
+
+        <button type="submit">Solicitar resgate 🪄</button>
+      </form>
+    </section>
+
+    <section id="guardiao" class="card">
+      <h2>🛡️ Guardião</h2>
+      <p>Veja o pedido de resgate.</p>
+
+      <div class="caixa">
+        <p><b>Criatura:</b> Fênix bebê</p>
+        <p><b>Periculosidade:</b> Média</p>
+        <p><b>Status:</b> <span class="status pendente">PENDENTE</span></p>
+      </div>
+
+      <h3>Autorizar resgate?</h3>
+      <div class="botoes">
+        <a href="#autorizado" class="btn sim">Sim, autorizar</a>
+        <a href="#negado" class="btn nao">Não, negar</a>
+      </div>
+
+      <div id="autorizado" class="resposta ok">
+        <p>✅ Status mudou para <b>AUTORIZADO</b>.</p>
+        <p>A equipe pode resgatar a criatura e levar ela ao refúgio.</p>
+        <a href="#sistema" class="btn">Cadastrar criatura</a>
+      </div>
+
+      <div id="negado" class="resposta erro">
+        <p>❌ Status mudou para <b>NEGADO</b>.</p>
+        <label>Motivo
+          <textarea rows="3" placeholder="Escreva o motivo..."></textarea>
+        </label>
+        <button>Avisar equipe de resgate</button>
+      </div>
+    </section>
+
+    <section id="sistema" class="card">
+      <h2>🔮 Sistema</h2>
+      <p>Criatura cadastrada! Agora vamos achar o melhor habitat.</p>
+
+      <div class="etapa">
+        <h3>1. Precisa ficar isolada?</h3>
+        <div class="botoes">
+          <a href="#individual" class="btn sim">Sim</a>
+          <a href="#coletivo" class="btn nao">Não</a>
+        </div>
+        <div id="individual" class="resposta">
+          <p>Procurando habitat <b>individual</b> livre...</p>
+        </div>
+        <div id="coletivo" class="resposta">
+          <p>Procurando habitat <b>coletivo</b>...</p>
+        </div>
+      </div>
+
+      <div class="etapa">
+        <h3>2. Escolha um habitat</h3>
+        <table>
+          <tr>
+            <th>Habitat</th>
+            <th>Tipo</th>
+            <th>Vagas</th>
+            <th>Combina?</th>
+          </tr>
+          <tr>
+            <td>🌸 Jardim das Fadas</td>
+            <td>Coletivo</td>
+            <td>3 / 5</td>
+            <td class="verde">Sim</td>
+          </tr>
+          <tr>
+            <td>🌙 Torre Lunar</td>
+            <td>Individual</td>
+            <td>0 / 1</td>
+            <td class="verde">Sim</td>
+          </tr>
+          <tr>
+            <td>🔥 Caverna de Fogo</td>
+            <td>Coletivo</td>
+            <td>4 / 4</td>
+            <td class="vermelho">Sem vaga</td>
+          </tr>
+          <tr>
+            <td>💧 Lago Cristalino</td>
+            <td>Coletivo</td>
+            <td>1 / 6</td>
+            <td class="vermelho">Não combina</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="etapa">
+        <h3>3. Tem vaga e combina?</h3>
+        <div class="botoes">
+          <a href="#cuidador" class="btn sim">Sim, confirmar habitat</a>
+          <a href="#sem-habitat" class="btn nao">Não tem outro habitat</a>
+        </div>
+        <div id="sem-habitat" class="resposta erro">
+          <p>⚠️ Não foi possível alocar a criatura.</p>
+          <p>A equipe e o guardião foram avisados.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cuidador" class="card">
+      <h2>🦄 Cuidador</h2>
+      <p>Você recebeu um aviso de alocação. Siga os passos:</p>
+
+      <ul class="lista">
+        <li><label><input type="checkbox"> Receber aviso de alocação</label></li>
+        <li><label><input type="checkbox"> Preparar habitat</label></li>
+        <li><label><input type="checkbox"> Conferir o ambiente</label></li>
+        <li><label><input type="checkbox"> Receber criatura</label></li>
+      </ul>
+
+      <a href="#conclusao" class="btn">Confirmar alocação 💖</a>
+    </section>
+
+    <section id="conclusao" class="card final">
+      <h2>🌟 Resgate concluído!</h2>
+      <div class="caixa">
+        <p><b>Criatura:</b> Fênix bebê</p>
+        <p><b>Habitat:</b> Jardim das Fadas</p>
+        <p><b>Vagas usadas:</b> 4 / 5</p>
+        <p><b>Status:</b> <span class="status alocada">ALOCADA</span></p>
+      </div>
+      <p>Alocação confirmada com sucesso! ✨</p>
+      <a href="#equipe" class="btn">Novo resgate</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Refúgio Mágico 🪄</p>
+  </footer>
+
+</body>
+</html>
